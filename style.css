@@ -17,15 +17,13 @@ header.top{text-align:center;padding:clamp(32px,7vw,76px) 0 clamp(18px,3vw,32px)
 .logo{display:inline-flex;align-items:center;gap:clamp(10px,2vw,18px)}
 .logo svg{width:clamp(48px,8vw,84px);height:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
 h1{font-size:clamp(2.4rem,1.4rem + 4.6vw,4.6rem);line-height:1;font-weight:700;letter-spacing:.01em}
-h1 span{background:linear-gradient(90deg,var(--yellow),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 span{background:linear-gradient(90deg,#22d3ee,#3ddc84 60%,#d4f542);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hello{margin:.8em auto 0;max-width:30ch;color:var(--dim);font-size:clamp(1.1rem,1rem + .8vw,1.6rem);font-weight:600}
 main{padding:clamp(10px,3vw,30px) 0 clamp(30px,6vw,60px)}
 section{margin-bottom:clamp(30px,6vw,56px)}
 h2{font-size:clamp(1.4rem,1.1rem + 1.4vw,2.1rem);font-weight:600;margin-bottom:.2em}
 .sub{margin:0 0 1.1em;color:var(--dim)}
 .grid{display:grid;gap:clamp(14px,2.4vw,24px);grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
-.grid.two{grid-template-columns:1.35fr 1fr}
-@media (max-width:760px){.grid.two{grid-template-columns:1fr}}
 .tile{--c:var(--violet);--c2:var(--pink);position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;background:var(--glass);border:2px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,30px);text-decoration:none;backdrop-filter:blur(6px);transition:transform .18s,border-color .18s,box-shadow .18s;min-height:210px}
 .tile::before{content:"";position:absolute;inset:0 0 auto 0;height:7px;background:linear-gradient(90deg,var(--c),var(--c2))}
 .tile:hover,.tile:focus-visible{transform:translateY(-5px);border-color:var(--c);box-shadow:0 14px 40px -12px var(--c)}
@@ -35,10 +33,6 @@ h2{font-size:clamp(1.4rem,1.1rem + 1.4vw,2.1rem);font-weight:600;margin-bottom:.
 .tile h3{font-size:clamp(1.4rem,1.1rem + 1.2vw,2rem);font-weight:600;line-height:1.15;margin-top:.15em}
 .tile p{margin:0;color:var(--dim);flex:1}
 .go{align-self:flex-start;background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;font-family:"Fredoka",sans-serif;font-weight:600;border-radius:999px;padding:.4em 1.2em;font-size:1.05em}
-.main-tile{min-height:300px;border-width:3px;background:linear-gradient(160deg,rgba(139,92,246,.35),rgba(255,77,157,.18))}
-.main-tile h3{font-size:clamp(1.8rem,1.3rem + 2.2vw,3rem)}
-.main-tile .ico{width:clamp(76px,11vw,110px);height:clamp(76px,11vw,110px)}
-.main-tile p{font-size:1.12em}
 .badge{position:absolute;top:18px;right:18px;background:var(--yellow);color:#2b1d00;font-family:"Fredoka",sans-serif;font-weight:600;font-size:.8em;border-radius:999px;padding:.15em .8em}
 .quiz{--c:var(--violet);--c2:var(--pink)} .sinn{--c:var(--cyan);--c2:var(--green)}
 .stunden{--c:#ffb62e;--c2:#ff8a3d} .ferien{--c:#ffc95e;--c2:#6fd6e3} .check{--c:var(--green);--c2:var(--cyan)}
@@ -55,3 +49,21 @@ footer a{margin:0 .8em;font-weight:800;color:var(--dim)}
 .back{display:inline-block;margin:0 0 1em;font-weight:800;text-decoration:none;color:var(--yellow)}
 @media (prefers-reduced-motion:reduce){.tile{transition:none}}
 .ferien .go,.stunden .go{color:#2b1d00}
+
+.ico.logo{background:none;box-shadow:none;border-radius:22%;overflow:hidden;box-shadow:0 8px 20px -10px #000}
+.ico.logo img{width:100%;height:100%;display:block;object-fit:cover}
+/* Animation: Kreide wird zum Smart Pen */
+.logo svg.mark{overflow:visible}
+.mark .chalk{animation:chalk 9s infinite}
+.mark .pen{opacity:0;animation:pen 9s infinite;transform-origin:32px 32px}
+.mark .spark{opacity:0;transform-origin:32px 32px;animation:spark 9s infinite}
+@keyframes chalk{0%,38%{opacity:1}44%{opacity:0}92%{opacity:0}100%{opacity:1}}
+@keyframes pen{0%,44%{opacity:0}50%,88%{opacity:1}94%,100%{opacity:0}}
+@keyframes spark{0%,38%{opacity:0;transform:scale(.4)}43%{opacity:1;transform:scale(1.15)}50%{opacity:0;transform:scale(1.3)}88%{opacity:0}92%{opacity:1;transform:scale(1.1)}99%,100%{opacity:0;transform:scale(1.3)}}
+.write{display:block;width:min(430px,78%);height:22px;margin:.5em auto 0;overflow:visible}
+.write path{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.w-chalk{stroke:#fff;stroke-width:5;opacity:.9;animation:wchalk 9s infinite}
+.w-pen{stroke:#22d3ee;stroke-width:4;filter:drop-shadow(0 0 6px #22d3ee);animation:wpen 9s infinite}
+@keyframes wchalk{0%{stroke-dashoffset:1}30%,38%{stroke-dashoffset:0;opacity:.9}44%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes wpen{0%,46%{stroke-dashoffset:1;opacity:1}78%,88%{stroke-dashoffset:0;opacity:1}94%,100%{stroke-dashoffset:0;opacity:0}}
+@media (prefers-reduced-motion:reduce){.mark .chalk{animation:none;opacity:1}.mark .pen,.mark .spark{display:none}.w-chalk{animation:none;stroke-dashoffset:0}.w-pen{display:none}}
