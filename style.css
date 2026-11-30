@@ -1,0 +1,43 @@
+:root{
+  --bg:#fff8ec; --ink:#2b2a35; --muted:#5d5b6b; --board:#2f5d50; --board-2:#244a40; --chalk:#fffdf5;
+  --c-sinn:#ff7a59; --c-quiz:#7c5cff; --c-stunden:#1fa2a6; --c-ferien:#f5a623; --c-check:#3fae5a;
+  --card:#ffffff; --line:#eadfca; --focus:#1b64f2;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:clamp(1.05rem,.95rem + .5vw,1.35rem);line-height:1.5}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--focus);outline-offset:3px;border-radius:12px}
+.wrap{width:min(1100px,100% - 32px);margin-inline:auto}
+header.board{background:var(--board);color:var(--chalk);border-bottom:10px solid #b98a52;text-align:center;padding:clamp(28px,6vw,60px) 0 clamp(24px,5vw,48px);background-image:radial-gradient(circle at 20% 0%,rgba(255,255,255,.08),transparent 55%),linear-gradient(var(--board),var(--board-2))}
+.logo{display:inline-flex;align-items:center;gap:14px}
+.logo svg{width:clamp(48px,9vw,84px);height:auto}
+h1{margin:0;font-size:clamp(2.2rem,1.4rem + 4vw,4.2rem);line-height:1.05;letter-spacing:.01em;font-weight:800}
+h1 span{color:#ffd966}
+.hello{margin:.6em auto 0;max-width:34ch;font-size:clamp(1.1rem,1rem + .6vw,1.5rem);opacity:.95}
+main{padding:clamp(24px,5vw,48px) 0 40px}
+section{margin-bottom:clamp(32px,6vw,56px)}
+h2{font-size:clamp(1.5rem,1.2rem + 1.4vw,2.2rem);margin:0 0 .25em;line-height:1.2}
+.sub{margin:0 0 1.1em;color:var(--muted)}
+.grid{display:grid;gap:clamp(14px,2.5vw,26px);grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.tile{--c:var(--c-sinn);display:flex;flex-direction:column;gap:10px;background:var(--card);border:3px solid var(--line);border-top:12px solid var(--c);border-radius:26px;padding:clamp(18px,3vw,28px);text-decoration:none;box-shadow:0 6px 0 rgba(0,0,0,.07);transition:transform .15s,box-shadow .15s;min-height:210px}
+.tile:hover,.tile:focus-visible{transform:translateY(-4px);box-shadow:0 12px 0 rgba(0,0,0,.08)}
+.tile:active{transform:translateY(1px);box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.tile .ico{width:clamp(64px,9vw,88px);height:clamp(64px,9vw,88px);border-radius:24px;background:var(--c);display:grid;place-items:center}
+.tile .ico svg{width:62%;height:62%}
+.tile h3{margin:.1em 0 0;font-size:clamp(1.4rem,1.1rem + 1.2vw,2rem);line-height:1.15}
+.tile p{margin:0;color:var(--muted);flex:1}
+.tile .go{align-self:flex-start;background:var(--c);color:#fff;font-weight:800;border-radius:999px;padding:.45em 1.1em;font-size:1em}
+.big .tile{min-height:250px}
+.sinn{--c:var(--c-sinn)} .quiz{--c:var(--c-quiz)} .stunden{--c:var(--c-stunden)} .ferien{--c:var(--c-ferien)} .check{--c:var(--c-check)}
+.ferien .go{color:#2b2a35}
+.apps{background:#fff;border:3px dashed var(--line);border-radius:30px;padding:clamp(18px,3vw,32px)}
+.apps .tile{box-shadow:none;min-height:0}
+.note{font-size:.85em;color:var(--muted);margin:1em 0 0}
+footer{background:#2b2a35;color:#e9e6f2;padding:24px 0;text-align:center;font-size:.9em}
+footer a{margin:0 .8em;font-weight:700}
+.page{max-width:760px}
+.page h1{font-size:clamp(1.8rem,1.4rem + 2vw,2.6rem);color:var(--ink)}
+.page h2{margin-top:1.6em;font-size:1.3em}
+.back{display:inline-block;margin:0 0 1em;font-weight:800}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}}
