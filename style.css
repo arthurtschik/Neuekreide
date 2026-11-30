@@ -52,18 +52,28 @@ footer a{margin:0 .8em;font-weight:800;color:var(--dim)}
 
 .ico.logo{background:none;box-shadow:none;border-radius:22%;overflow:hidden;box-shadow:0 8px 20px -10px #000}
 .ico.logo img{width:100%;height:100%;display:block;object-fit:cover}
-/* Animation: Kreide wird zum Smart Pen */
-.logo svg.mark{overflow:visible}
-.mark .chalk{animation:chalk 9s infinite}
-.mark .pen{opacity:0;animation:pen 9s infinite;transform-origin:32px 32px}
-.mark .spark{opacity:0;transform-origin:32px 32px;animation:spark 9s infinite}
-@keyframes chalk{0%,38%{opacity:1}44%{opacity:0}92%{opacity:0}100%{opacity:1}}
-@keyframes pen{0%,44%{opacity:0}50%,88%{opacity:1}94%,100%{opacity:0}}
-@keyframes spark{0%,38%{opacity:0;transform:scale(.4)}43%{opacity:1;transform:scale(1.15)}50%{opacity:0;transform:scale(1.3)}88%{opacity:0}92%{opacity:1;transform:scale(1.1)}99%,100%{opacity:0;transform:scale(1.3)}}
-.write{display:block;width:min(430px,78%);height:22px;margin:.5em auto 0;overflow:visible}
-.write path{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
-.w-chalk{stroke:#fff;stroke-width:5;opacity:.9;animation:wchalk 9s infinite}
-.w-pen{stroke:#22d3ee;stroke-width:4;filter:drop-shadow(0 0 6px #22d3ee);animation:wpen 9s infinite}
-@keyframes wchalk{0%{stroke-dashoffset:1}30%,38%{stroke-dashoffset:0;opacity:.9}44%,100%{stroke-dashoffset:0;opacity:0}}
-@keyframes wpen{0%,46%{stroke-dashoffset:1;opacity:1}78%,88%{stroke-dashoffset:0;opacity:1}94%,100%{stroke-dashoffset:0;opacity:0}}
-@media (prefers-reduced-motion:reduce){.mark .chalk{animation:none;opacity:1}.mark .pen,.mark .spark{display:none}.w-chalk{animation:none;stroke-dashoffset:0}.w-pen{display:none}}
+/* Animation: Kreide wird zum Smart Pen. Einmal beim Laden, danach alle 50 Sekunden */
+.brand{display:inline-block;max-width:100%}
+.logo svg.mark{width:clamp(64px,11vw,118px);overflow:visible}
+.mark .body,.mark .cone,.mark .details{transform-box:fill-box;transform-origin:left center}
+.mark .body{animation:stretch 50s infinite}
+.mark .b-pen{opacity:0;animation:dark 50s infinite}
+.mark .b-cap{animation:cap 50s infinite}
+.mark .cone{transform:scaleX(0);animation:cone 50s infinite}
+.mark .details{opacity:0;animation:details 50s infinite}
+@keyframes stretch{0%,5%{transform:scaleX(1)}8%,17.6%{transform:scaleX(1.7)}21.2%,100%{transform:scaleX(1)}}
+@keyframes dark{0%,5%{opacity:0}8.4%,17.6%{opacity:1}21.2%,100%{opacity:0}}
+@keyframes cap{0%,5%{opacity:1}7%,20.4%{opacity:0}21.6%,100%{opacity:1}}
+@keyframes cone{0%,7.5%{transform:scaleX(0)}9%,16.4%{transform:scaleX(1)}17.6%,100%{transform:scaleX(0)}}
+@keyframes details{0%,8%{opacity:0}9.5%,16.4%{opacity:1}17.4%,100%{opacity:0}}
+.write{position:relative;height:20px;margin:.4em 0 0}
+.write>*{position:absolute;left:0;right:0}
+.w-chalk{top:3px;width:100%;height:14px;overflow:visible;clip-path:inset(-8px 0 -8px 0);animation:wchalk 50s infinite}
+.w-pen{top:7px;height:5px;border-radius:3px;background:linear-gradient(90deg,#22d3ee,#6ee7f9);box-shadow:0 0 10px 1px rgba(34,211,238,.9);clip-path:inset(-12px 100% -12px 0);animation:wpen 50s infinite}
+@keyframes wchalk{
+ 0%{clip-path:inset(-8px 100% -8px 0);opacity:1}3%,8.4%{clip-path:inset(-8px 0 -8px 0);opacity:1}9.6%{clip-path:inset(-8px 0 -8px 0);opacity:0}
+ 9.7%,21.5%{clip-path:inset(-8px 100% -8px 0);opacity:0}21.6%{clip-path:inset(-8px 100% -8px 0);opacity:1}24.6%,96%{clip-path:inset(-8px 0 -8px 0);opacity:1}98%{clip-path:inset(-8px 0 -8px 0);opacity:0}99.9%,100%{clip-path:inset(-8px 100% -8px 0);opacity:0}}
+@keyframes wpen{
+ 0%,9.6%{clip-path:inset(-12px 100% -12px 0);opacity:1}13.6%,16.4%{clip-path:inset(-12px -2px -12px 0);opacity:1}17.6%{clip-path:inset(-12px -2px -12px 0);opacity:0}17.7%,100%{clip-path:inset(-12px 100% -12px 0);opacity:1}}
+@media (prefers-reduced-motion:reduce){.mark .body,.mark .b-pen,.mark .b-cap,.mark .cone,.mark .details,.w-chalk,.w-pen{animation:none}.w-chalk{clip-path:none;opacity:1}.w-pen{display:none}}
+.logo svg.mark{margin-right:-.5em}
