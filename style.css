@@ -77,3 +77,5 @@ html,body{overflow-x:clip}
 .intro .w-chalk{opacity:1;clip-path:inset(-8px 0 -8px 100%)}
 .intro .w-pen-a{clip-path:inset(-12px 0 -12px 100%)}
 .intro .w-pen-b{clip-path:inset(-12px 100% -12px 0)}
+
+.grades{align-self:flex-start;font-size:.8em;font-weight:700;color:var(--faint);border:1.5px solid var(--line);border-radius:999px;padding:.1em .8em;margin-top:-.2em}
