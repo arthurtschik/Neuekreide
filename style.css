@@ -81,3 +81,12 @@ html,body{overflow-x:clip}
 .intro .w-pen-b{clip-path:inset(-12px 100% -12px 0)}
 
 .grades{align-self:flex-start;font-size:.8em;font-weight:700;color:var(--faint);border:1.5px solid var(--line);border-radius:999px;padding:.1em .8em;margin-top:-.2em}
+@font-face{font-family:"Almendra";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/almendra-latin-700-normal.woff2) format("woff2")}
+.stein{--c:#a8482c;--c2:#4c6a4c;background:linear-gradient(90deg,rgba(35,20,8,.72),rgba(35,20,8,.2)),#6f4d2c url(logos/Steinreich-Brett.svg) right center/cover no-repeat;border-color:#3d2813;color:#f4e7cb}
+.stein::before{background:linear-gradient(90deg,#a8482c,#d9a85a,#4c6a4c)}
+.stein h3{font-family:"Almendra","Fredoka",serif;font-weight:700;color:#fff3d6;text-shadow:0 2px 6px rgba(30,15,5,.6)}
+.stein p{color:#f4e7cb;text-shadow:0 1px 4px rgba(30,15,5,.7)}
+.stein .grades{color:#f4e7cb;border-color:rgba(244,231,203,.55);background:rgba(40,24,10,.35)}
+.stein .go{background:linear-gradient(135deg,#a8482c,#c9792f);color:#fff8e4}
+.stein .ico.logo{background:rgba(244,231,203,.9);box-shadow:0 8px 20px -10px #000}
+.stein .ico.logo img{object-fit:contain;padding:6%}
